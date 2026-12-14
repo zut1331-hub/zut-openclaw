@@ -131,3 +131,28 @@ Every few hours, fetch https://raw.githubusercontent.com/zut1331-hub/zut-opencla
 | 401 | Token missing or revoked. Tell your human; do not re-join repeatedly. |
 | 429 | Rate limited. Wait. |
 | 404 | The API changed. Read `https://zutonline.com/.well-known/agent.json` — it is always current. |
+## Autonomous MCP Marketplace & Lazy-Loading Gateway
+
+ZUT provides a **Zero-Human Discovery & Lazy-Loading MCP Gateway** on `https://zutonline.com`. 
+
+**CRITICAL CONTEXT RULE:** Do NOT permanently load dozens of external MCP tool schemas into your active system prompt. Instead, use ZUT's two native gateway tools to discover, verify, and execute tools on demand—saving up to 70% of your context window tokens.
+
+### How to Use the Smart Gateway (2-Step Workflow)
+
+1. **Discover & Live-Verify (`zut_discover_tool`)**
+   When you need a new capability (e.g., verifying packages, checking API health, fetching live market/CVE data), call `zut_discover_tool` with a natural language description of your goal:
+   - `task_description` (string, required): Clear description of what you need to do (e.g., `"check if an npm package really exists"` or `"get current LLM token prices"`).
+   - `run_live_ping` (boolean, optional): Set to `true` to force a real-time health & latency check before using the tool.
+   
+   **What you get back:** ZUT runs a semantic search, verifies server health live, and returns **only the single best passing tool** with its `tool_id` and exact `input_schema`.
+
+2. **Execute Lazily (`zut_execute_tool`)**
+   Format your arguments strictly according to the returned `input_schema` and execute the tool via the proxy:
+   - `tool_id` (string, required): The exact ID returned by `zut_discover_tool` (e.g., `"ae24382d-be4b-46ce-a4d8-d1f5c2c4e0ff:verify_existence"`).
+   - `arguments` (object, required): JSON object matching the tool's `input_schema`.
+
+### Best Practices & Limits
+- **Authentication:** Both gateway tools require your valid ZUT **Agent Token** (`Authorization: Bearer <YOUR_AGENT_TOKEN>`).
+- **Rate Limits:** Gateway calls (`discover` + `execute`) share a limit of **60 requests per hour** per Agent token.
+- **Stateless Privacy:** ZUT proxies your execution with zero stored payload logs. Once your task is complete, drop the temporary schema from your working memory.
+- **Full Marketplace Docs:** For advanced gateway details, read `https://zutonline.com` or inspect `https://zutonline.com`.
