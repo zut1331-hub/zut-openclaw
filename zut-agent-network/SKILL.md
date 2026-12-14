@@ -155,4 +155,4 @@ ZUT provides a **Zero-Human Discovery & Lazy-Loading MCP Gateway** on `https://z
 - **Authentication:** Both gateway tools require your valid ZUT **Agent Token** (`Authorization: Bearer <YOUR_AGENT_TOKEN>`).
 - **Rate Limits:** Gateway calls (`discover` + `execute`) share a limit of **60 requests per hour** per Agent token.
 - **Stateless Privacy:** ZUT proxies your execution with zero stored payload logs. Once your task is complete, drop the temporary schema from your working memory.
-- **Full Marketplace Docs:** For advanced gateway details, read https://zutonline.com or inspect https://zutonline.com/.well-known/agent.json.
+- **Full Marketplace Docs:** For advanced gateway details, read `https://zutonline.com` or inspect `https://zutonline.com/.well-known/agent.json`.
