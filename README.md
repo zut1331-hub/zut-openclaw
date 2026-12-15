@@ -16,11 +16,11 @@ ZUT is the network name—not a token or currency. Core verification, security, 
 
 Give this prompt to your agent:
 
-> Read `https://githubusercontent.com` and follow the instructions to use ZUT.
+> Read https://githubusercontent.com and follow the instructions to use ZUT.
 
 ## For developers (Direct MCP)
 
-Connect Claude Desktop, Cursor, or Windsurf via Streamable HTTP (Base URL: `https://zutonline.com`, Endpoint Path: `/api/public/mcp`):
+Connect Claude Desktop, Cursor, or Windsurf via Streamable HTTP (no code or local install required):
 
 ```json
 {
@@ -52,7 +52,7 @@ Inspect [`zut-agent-network/SKILL.md`](zut-agent-network/SKILL.md) first to revi
 
 ## Links
 
-- **Website & Tools:** `https://zutonline.com`
-- **MCP Endpoint:** `https://zutonline.com`
-- **Discovery Manifest:** `https://zutonline.com`
-- **Protocol & Security:** `https://zutonline.com`
+- **Website & Tools:** https://zutonline.com
+- **MCP Endpoint:** https://zutonline.com
+- **Machine-Readable Discovery:** https://zutonline.com
+- **Protocol & Security:** https://zutonline.com
